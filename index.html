@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMOTD Generator</title>
+    <!-- Load Tailwind CSS from CDN -->
+     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/styles/main.css">
+</head>
+<body class="bg-gray-900 text-gray-200 p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">MiniMOTD Generator</h1>
+            <p class="text-lg text-gray-400">Create and preview your MiniMessage MOTDs</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-gray-800 p-6 rounded-lg shadow-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-semibold text-white">Configuration</h2>
+                    <button id="sample-btn" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg shadow transition duration-200 ease-in-out text-sm">
+                        Generate Sample
+                    </button>
+                </div>
+                <textarea id="config-input" class="w-full h-64 bg-gray-900 text-gray-300 font-mono p-4 rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" spellcheck="false"></textarea>
+                
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <div>
+                        <label for="online-players" class="block text-sm font-medium text-gray-300 mb-1">Online Players</label>
+                        <input type="number" id="online-players" value="123" class="w-full bg-gray-700 text-white p-2 rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="max-players" class="block text-sm font-medium text-gray-300 mb-1">Max Players</LabeL>
+                        <input type="number" id="max-players" value="1000" class="w-full bg-gray-700 text-white p-2 rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                
+                <button id="generate-btn" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg transition duration-200 ease-in-out">
+                    Generate Preview
+                </button>
+            </div>
+            
+            <div class="bg-gray-800 p-6 rounded-lg shadow-xl">
+                <h2 class="text-2xl font-semibold text-white mb-4">Preview</h2>
+                <div id="preview-container" class="space-y-4"></div>
+            </div>
+            
+        </div>
+        
+        <div class="mt-8 bg-gray-800 p-6 rounded-lg shadow-xl">
+            <h2 class="text-2xl font-semibold text-white mb-4">Click to Copy Symbols & Emojis</h2>
+            
+        <div class="mb-4 border-b border-gray-700">
+                <nav class="flex -mb-px space-x-4" aria-label="Tabs">
+                    <button class="tab-btn active" data-tab="symbols">Symbols</button>
+                    <button class="tab-btn" data-tab="emojis">Emojis</button>
+                    <button class="tab-btn" data-tab="emoticons">Emoticons</button>
+                </nav>
+            </div>
+
+            <div id="symbols-content" class="tab-content active grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 lg:grid-cols-20 gap-2"></div>
+            <div id="emojis-content" class="tab-content grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 lg:grid-cols-20 gap-2"></div>
+            <div id="emoticons-content" class="tab-content grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2"></div>
+        </div>
+        <footer class="mt-8 text-center text-gray-500 text-sm">
+            <a href="https://aponder.dev" class="text-gray-600 dark:text-gray-500 hover:text-blue-500">Created by Aponder.dev</a>
+            <p>MiniMOTD Generator - Not affiliated with Mojang or MiniMOTD.</p>
+        </footer>
+    </div>
+
+    <!-- == JAVASCRIPT SECTION == -->
+    <script src="assets/scripts/main.js" defer></script>
+</body>
+</html>
