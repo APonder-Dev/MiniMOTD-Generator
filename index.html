@@ -4,78 +4,104 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MiniMOTD Generator</title>
-    <!-- Load Tailwind CSS from CDN -->
-     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Inter font -->
-     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/styles/main.css">
 </head>
-<body class="bg-gray-900 text-gray-200 p-4 md:p-8">
+<body class="bg-gray-900 text-gray-200 min-h-screen">
 
-    <div class="max-w-7xl mx-auto">
-        <header class="text-center mb-8">
-            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">MiniMOTD Generator</h1>
-            <p class="text-lg text-gray-400">Create and preview your MiniMessage MOTDs</p>
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-10 md:px-8">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <div class="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full mb-5 tracking-widest uppercase">
+                MiniMessage Syntax
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 gradient-title">MiniMOTD Generator</h1>
+            <p class="text-base text-gray-400 max-w-lg mx-auto leading-relaxed">
+                Design and preview your Minecraft server's Message of the Day using MiniMessage syntax — live, in your browser.
+            </p>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="bg-gray-800 p-6 rounded-lg shadow-xl">
-                <div class="flex justify-between items-center mb-4">
-                    <h2 class="text-2xl font-semibold text-white">Configuration</h2>
-                    <button id="sample-btn" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg shadow transition duration-200 ease-in-out text-sm">
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- Configuration Panel -->
+            <div class="card">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="card-title">Configuration</h2>
+                    <button id="sample-btn" class="btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+                        </svg>
                         Generate Sample
                     </button>
                 </div>
-                <textarea id="config-input" class="w-full h-64 bg-gray-900 text-gray-300 font-mono p-4 rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" spellcheck="false"></textarea>
-                
+
+                <label for="config-input" class="field-label">MiniMOTD Config</label>
+                <textarea id="config-input" class="config-textarea" spellcheck="false" placeholder="Paste your MiniMOTD config here..."></textarea>
+
                 <div class="grid grid-cols-2 gap-4 mt-4">
                     <div>
-                        <label for="online-players" class="block text-sm font-medium text-gray-300 mb-1">Online Players</label>
-                        <input type="number" id="online-players" value="123" class="w-full bg-gray-700 text-white p-2 rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <label for="online-players" class="field-label">Online Players</label>
+                        <input type="number" id="online-players" value="123" min="0" class="field-input">
                     </div>
                     <div>
-                        <label for="max-players" class="block text-sm font-medium text-gray-300 mb-1">Max Players</LabeL>
-                        <input type="number" id="max-players" value="1000" class="w-full bg-gray-700 text-white p-2 rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <label for="max-players" class="field-label">Max Players</label>
+                        <input type="number" id="max-players" value="1000" min="0" class="field-input">
                     </div>
                 </div>
-                
-                <button id="generate-btn" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg transition duration-200 ease-in-out">
+
+                <button id="generate-btn" class="btn-primary mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    </svg>
                     Generate Preview
                 </button>
             </div>
-            
-            <div class="bg-gray-800 p-6 rounded-lg shadow-xl">
-                <h2 class="text-2xl font-semibold text-white mb-4">Preview</h2>
+
+            <!-- Preview Panel -->
+            <div class="card">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="card-title">Live Preview</h2>
+                    <span class="text-xs text-gray-500 bg-gray-800 border border-gray-700/60 px-2 py-0.5 rounded-md">Server List View</span>
+                </div>
                 <div id="preview-container" class="space-y-4"></div>
             </div>
-            
         </div>
-        
-        <div class="mt-8 bg-gray-800 p-6 rounded-lg shadow-xl">
-            <h2 class="text-2xl font-semibold text-white mb-4">Click to Copy Symbols & Emojis</h2>
-            
-        <div class="mb-4 border-b border-gray-700">
-                <nav class="flex -mb-px space-x-4" aria-label="Tabs">
+
+        <!-- Symbol & Emoji Library -->
+        <div class="card mt-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="card-title">Symbol & Emoji Library</h2>
+                <span class="text-xs text-gray-500">Click any item to copy</span>
+            </div>
+
+            <div class="border-b border-gray-700/50 mb-4">
+                <nav class="flex" aria-label="Symbol library tabs">
                     <button class="tab-btn active" data-tab="symbols">Symbols</button>
                     <button class="tab-btn" data-tab="emojis">Emojis</button>
                     <button class="tab-btn" data-tab="emoticons">Emoticons</button>
                 </nav>
             </div>
 
-            <div id="symbols-content" class="tab-content active grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 lg:grid-cols-20 gap-2"></div>
-            <div id="emojis-content" class="tab-content grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 lg:grid-cols-20 gap-2"></div>
-            <div id="emoticons-content" class="tab-content grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2"></div>
+            <div id="symbols-content" class="tab-content active symbol-grid"></div>
+            <div id="emojis-content" class="tab-content symbol-grid"></div>
+            <div id="emoticons-content" class="tab-content emoticon-grid"></div>
         </div>
-        <footer class="mt-8 text-center text-gray-500 text-sm">
-            <a href="https://aponder.dev" class="text-gray-600 dark:text-gray-500 hover:text-blue-500">Created by Aponder.dev</a>
-            <p>MiniMOTD Generator - Not affiliated with Mojang or MiniMOTD.</p>
+
+        <!-- Footer -->
+        <footer class="mt-8 pb-4 text-center text-xs text-gray-600 space-y-1">
+            <p>Created by <a href="https://aponder.dev" class="hover:text-blue-400 transition-colors duration-150 underline decoration-gray-700 hover:decoration-blue-400">APonder.dev</a></p>
+            <p>MiniMOTD Generator &mdash; Not affiliated with Mojang or the MiniMOTD plugin.</p>
         </footer>
     </div>
 
-    <!-- == JAVASCRIPT SECTION == -->
     <script src="assets/scripts/main.js" defer></script>
 </body>
 </html>

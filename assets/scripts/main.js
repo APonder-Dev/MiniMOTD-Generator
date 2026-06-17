@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Populate symbol libraries
     populateSymbolLibrary(symbolContainer, symbolList);
     populateSymbolLibrary(emojiContainer, emojiList);
-    populateSymbolLibrary(emoticonContainer, emoticonList);
+    populateSymbolLibrary(emoticonContainer, emoticonList, 'emoticon');
 
     // Add event listeners
     generateBtn.addEventListener('click', handleGeneratePreview);
@@ -81,8 +81,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Add global listener for copy buttons (event delegation)
     previewContainer.addEventListener('click', function(e) {
         if (e.target.classList.contains('copy-raw-btn')) {
-            const textToCopy = e.target.dataset.copytext;
+            const btn = e.target;
+            const textToCopy = btn.dataset.copytext;
             copyToClipboard(textToCopy);
+            // Brief button feedback
+            const original = btn.textContent;
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.classList.remove('copied');
+            }, 1500);
         }
     });
 
@@ -92,24 +101,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabContents = document.querySelectorAll('.tab-content');
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            // Deactivate all
-            tabs.forEach(t => t.classList.remove('active', 'border-blue-500', 'text-blue-500'));
-            tabContents.forEach(c => c.classList.remove('active', 'block'));
-            
-            // Activate clicked
-            tab.classList.add('active', 'border-blue-500', 'text-blue-500');
-            document.getElementById(tab.dataset.tab + '-content').classList.add('active', 'block');
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.tab + '-content').classList.add('active');
         });
     });
-    // Default active tab styles
-    const activeTab = document.querySelector('.tab-btn[data-tab="symbols"]');
-    if (activeTab) {
-        activeTab.classList.add('border-blue-500', 'text-blue-500');
-    }
-    const activeTabContent = document.getElementById('symbols-content');
-    if (activeTabContent) {
-        activeTabContent.classList.add('block');
-    }
 
 
     // Initial generation
@@ -218,14 +215,15 @@ function getRandomNoun() {
 /**
  * Populates a container with clickable symbol buttons
  */
-function populateSymbolLibrary(container, list) {
+function populateSymbolLibrary(container, list, type = 'symbol') {
     if (!container) return;
     container.innerHTML = '';
-    list.forEach(symbol => {
+    list.forEach(item => {
         const btn = document.createElement('button');
-        btn.className = "symbol-btn";
-        btn.textContent = symbol;
-        btn.addEventListener('click', () => copyToClipboard(symbol));
+        btn.className = type === 'emoticon' ? 'symbol-btn emoticon' : 'symbol-btn';
+        btn.textContent = item;
+        btn.title = `Copy: ${item}`;
+        btn.addEventListener('click', () => copyToClipboard(item));
         container.appendChild(btn);
     });
 }
@@ -234,19 +232,27 @@ function populateSymbolLibrary(container, list) {
  * Copies text to clipboard and shows toast
  */
 function copyToClipboard(text) {
-    // Use execCommand for compatibility
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+            .then(() => showToast('Copied to clipboard!'))
+            .catch(() => fallbackCopy(text));
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
     const ta = document.createElement('textarea');
     ta.value = text;
-    ta.style.position = 'absolute';
-    ta.style.left = '-9999px';
+    ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0';
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
     try {
         document.execCommand('copy');
-        showToast("Copied to clipboard!");
+        showToast('Copied to clipboard!');
     } catch (err) {
-        console.error('Failed to copy: ', err);
-        showToast("Failed to copy.", true);
+        showToast('Failed to copy.', true);
     }
     document.body.removeChild(ta);
 }
@@ -258,17 +264,11 @@ let toastTimer;
 function showToast(message, isError = false) {
     if (!toastElement) return;
     toastElement.textContent = message;
-    toastElement.className = "toast show";
-    if (isError) {
-        toastElement.classList.add('bg-red-600');
-    } else {
-        toastElement.classList.remove('bg-red-600');
-    }
-    
+    toastElement.className = `toast${isError ? ' error' : ''} show`;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
         toastElement.classList.remove('show');
-    }, 2000);
+    }, 2200);
 }
 
 // --- Config Parsing ---
@@ -319,56 +319,60 @@ function parseConfig(configStr) {
  * Creates a single server list item element
  */
 function createMOTDElement(motd, online, max) {
-    const onlineText = (motd.line1 || motd.line2).includes('<online_players>') ? online : online;
-    const maxText = (motd.line1 || motd.line2).includes('<max_players>') ? max : max;
-    
     const rawLine1 = (motd.line1 || '');
     const rawLine2 = (motd.line2 || '');
 
-    const line1 = rawLine1
-        .replace(/<online_players>/g, onlineText)
-        .replace(/<max_players>/g, maxText);
-        
-    const line2 = rawLine2
-        .replace(/<online_players>/g, onlineText)
-        .replace(/<max_players>/g, maxText);
-        
+    const line1 = rawLine1.replace(/<online_players>/g, online).replace(/<max_players>/g, max);
+    const line2 = rawLine2.replace(/<online_players>/g, online).replace(/<max_players>/g, max);
+
     const wrapper = document.createElement('div');
     wrapper.className = 'server-list-wrapper';
-    
-    // Helper to escape HTML for data attributes
+
+    // Escape for safe HTML attribute values (data-copytext)
+    const escapeAttr = (str) => {
+        if (!str) return '';
+        return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    };
+    // Escape for safe HTML inner text display
     const escapeHTML = (str) => {
         if (!str) return '';
-        return str.replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    };
 
     wrapper.innerHTML = `
         <div class="server-list-item">
-            <div class="server-icon">
-                <span>?</span>
+            <div class="server-icon">⛏️</div>
+            <div class="server-info">
+                <div class="motd-lines minecraft-font">
+                    ${renderMOTDLine(line1)}
+                    ${renderMOTDLine(line2)}
+                </div>
             </div>
-            <div class="motd-lines minecraft-font">
-                ${renderMOTDLine(line1)}
-                ${renderMOTDLine(line2)}
-            </div>
-            <div class="player-count minecraft-font">
-                <span style="color: ${minecraftColorMap.gray}">${onlineText}</span>
-                <span style="color: ${minecraftColorMap.dark_gray}">/</span>
-                <span style="color: ${minecraftColorMap.gray}">${maxText}</span>
+            <div class="server-side-info">
+                <div class="ping-bars">
+                    <div class="ping-bar" style="height:4px"></div>
+                    <div class="ping-bar" style="height:7px"></div>
+                    <div class="ping-bar" style="height:10px"></div>
+                    <div class="ping-bar" style="height:13px"></div>
+                    <div class="ping-bar" style="height:16px"></div>
+                </div>
+                <div class="player-count minecraft-font">
+                    <span style="color:#AAAAAA">${online}</span><span style="color:#555555">/</span><span style="color:#AAAAAA">${max}</span>
+                </div>
             </div>
         </div>
         <div class="motd-raw-text-container">
             <div class="motd-raw-text-line">
                 <span>${escapeHTML(rawLine1)}</span>
-                <button class="copy-raw-btn" data-copytext="${escapeHTML(rawLine1)}">Copy</button>
+                <button class="copy-raw-btn" data-copytext="${escapeAttr(rawLine1)}">Copy</button>
             </div>
             <div class="motd-raw-text-line">
                 <span>${escapeHTML(rawLine2)}</span>
-                <button class="copy-raw-btn" data-copytext="${escapeHTML(rawLine2)}">Copy</button>
+                <button class="copy-raw-btn" data-copytext="${escapeAttr(rawLine2)}">Copy</button>
             </div>
         </div>
     `;
-    
+
     return wrapper;
 }
 
