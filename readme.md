@@ -1,188 +1,148 @@
 # Ⓜ️ MiniMOTD Generator
 
-A modern, responsive web application for generating and previewing **Minecraft MiniMessage MOTDs**.
+A modern, responsive web application for generating and previewing **Minecraft MiniMessage MOTDs** — live, in your browser.
 
-Built for **server administrators** who want to design and test their MOTDs in a live, in-browser preview before deploying them to their server.
-
-This tool provides a crucial **“what you see is what you get” (WYSIWYG)** editor that dramatically speeds up the MOTD design process. It eliminates the guesswork and the need for constant server restarts to test minor visual changes. By getting instant, accurate visual feedback, you can craft the perfect, professional-looking MOTD for your server.
+Built for **server administrators** who want to design and test their MOTDs instantly before deploying them. No server restarts. No guesswork. Just paste, preview, and copy.
 
 ---
 
 ## ✨ Features
 
 ### 🖥️ Live Server List Preview
-See your MOTD render instantly in a **realistic, dark-mode Minecraft server list**.  
-The preview accurately mimics the in-game server browser, complete with:
-- Default server icon  
-- Live-updating player count  
-- Dynamic rendering as you type
+See your MOTD render instantly in a **realistic Minecraft server list** simulation, complete with:
+- Ping bars and player count display
+- Accurate MiniMessage color and formatting rendering
+- Side-by-side layout so you can edit and preview at the same time
 
 ---
 
-### 🎨 Advanced MiniMessage Parsing
-The renderer supports and accurately parses MiniMessage syntax, including:
+### 🎨 MiniMessage Parsing
+The renderer supports the full MiniMessage syntax used by the MiniMOTD plugin:
 
-- **Named Colors:** All standard Minecraft colors (e.g., `<blue>`, `<dark_red>`, `<gold>`)  
-- **Formatting:** Styles like `<bold>`, `<italic>`, `<underlined>`, and `<strikethrough>`  
-- **Gradients:** Smooth multi-color transitions via `<gradient:blue:red>`  
-- **Rainbows:** Full-spectrum dynamic color cycling with `<rainbow>`
+| Tag | Example | Result |
+|-----|---------|--------|
+| Named Colors | `<blue>`, `<dark_red>`, `<gold>` | Colored text |
+| Formatting | `<bold>`, `<italic>`, `<underlined>`, `<strikethrough>` | Styled text |
+| Gradient | `<gradient:blue:red>text</gradient>` | Smooth color transition |
+| Rainbow | `<rainbow>text</rainbow>` | Full-spectrum cycling |
 
 ---
 
 ### 🔢 59-Character Counter
-Each MOTD line features a **live character counter (xx/59)** that:
-- Accurately counts only visible characters, ignoring MiniMessage tags  
-- Warns you with a red counter when a line exceeds 59 visible characters  
-- Prevents ugly text wrapping or truncation in the Minecraft client
+Each MOTD line includes a **live character counter** that:
+- Counts only visible characters (MiniMessage tags excluded)
+- Highlights the counter in red when the 59-character limit is exceeded
+- Prevents ugly text wrapping in the Minecraft client
 
 ---
 
-### ⚙️ Smart Config File Parsing
-Paste your entire `minimotd.conf` file directly — the tool automatically:
-- Locates and parses the `motds=[ ... ]` block  
-- Ignores all comments and unrelated configuration settings  
-- Extracts only valid MOTDs for previewing
+### ⚙️ Smart Config Parser
+Paste your entire `minimotd.conf` directly — the tool:
+- Automatically locates and parses the `motds=[ ... ]` block
+- Ignores comments and unrelated config keys
+- Extracts every valid MOTD entry for preview
 
 ---
 
 ### 🎲 Random Sample Generator
-Stuck for inspiration?  
-Click **“Generate Sample”** to load a new randomized MOTD config!  
-Useful for:
-- Exploring tag combinations  
-- Testing color and gradient effects  
-- Quickly prototyping new ideas
+Click **"Generate Sample"** for a randomized MOTD using colors, gradients, rainbows, and formatting tags — great for inspiration or quick testing.
 
 ---
 
-### 📋 Click-to-Copy Library
-A tabbed library of **Minecraft-compatible symbols, emojis, and emoticons** lets you:
-- Browse commonly used symbols  
-- Click any entry to instantly copy it to your clipboard  
-- Speed up your creative workflow
+### 📋 Symbol & Emoji Library
+A tabbed library of **Minecraft-compatible symbols, emojis, and emoticons**.  
+Click any entry to copy it to your clipboard instantly.
 
 ---
 
-### 📄 Raw Text View & Copy
-Each rendered MOTD preview includes:
-- A **raw MiniMessage string** for both `line1` and `line2`  
-- Dedicated **“Copy” buttons** to instantly grab your finalized text  
+### 📄 Raw Text & Copy
+Every preview includes:
+- The raw MiniMessage string for `line1` and `line2`
+- Dedicated **Copy** buttons with visual confirmation feedback
 - Ready-to-paste output for your config file
 
 ---
 
-### ⚡ Lightweight & Framework-Free
-Built with **vanilla HTML, Tailwind CSS (via CDN), and JavaScript**, meaning:
-- No dependencies  
-- No `npm install`  
-- No build step  
-- Instant load and offline functionality
-
----
-
-### 📱 Fully Responsive
-The UI is **mobile-first and adaptive**, so you can:
-- Edit and test MOTDs on desktop, tablet, or mobile  
-- Enjoy a consistent, accessible design everywhere
-
----
-
 ### 🛂 Placeholder Simulation
-Automatically detects and replaces placeholders:
-- `<online_players>` and `<max_players>`  
-- Values are pulled from user-provided input fields  
-- Perfect for testing dynamic MOTDs in real time
+Detects and replaces `<online_players>` and `<max_players>` placeholders with values from the input fields, so you can see exactly how dynamic MOTDs will look in-game.
 
 ---
 
-## 🗂️ Folder Structure
+### ⚡ Lightweight & Framework-Free
+Built with **vanilla HTML, Tailwind CSS (CDN), and JavaScript**:
+- Zero dependencies
+- No `npm install`
+- No build step
+- Works offline
 
-The project is intentionally simple and self-contained.
+---
+
+## 🗂️ Project Structure
 
 ```
-modern-portfolio-template-pro/
-├── index.html               # Public demo build (safe for GitHub Pages)
-│   └── assets/
-│       ├── styles/main.css
-│       └── scripts/main.js
-├── LICENSE.txt               # Proprietary commercial license
-└── README.md                 # This file
+MiniMOTD Generator/
+├── index.html               # Main application entry point
+├── assets/
+│   ├── styles/
+│   │   └── main.css         # Custom component styles
+│   └── scripts/
+│       └── main.js          # All application logic
+├── LICENSE
+└── README.md
 ```
 
 ---
 
 ## ⚙️ How to Use
 
-1. **Download**  
-   - Clone the repository or download the ZIP containing all files:
-     - `index.html`
-     - `README.md`
-     - `LICENSE`
-     - `assets/` folder
+1. **Get the files**  
+   Clone the repo or download the ZIP:
+   ```
+   git clone https://github.com/APonder-Dev/MiniMOTD-Generator.git
+   ```
 
-2. **Check Structure**  
-   Ensure your directory layout matches the example above.  
-   The `index.html` file **must** be in the same root directory as the `assets/` folder.
+2. **Open**  
+   Open `index.html` in any modern browser (Chrome, Firefox, Edge).  
+   No web server required — runs entirely in the browser.
 
-3. **Open**  
-   Open `index.html` in any modern web browser (Chrome, Firefox, Edge, etc.).  
-   _No web server required_ — the app runs entirely in your browser.
+3. **Edit**  
+   Paste your `minimotd.conf` into the **Configuration** panel, or write MOTDs manually. The parser finds the `motds=[ ... ]` block automatically.
 
-4. **Edit**  
-   - Paste your full `minimotd.conf` file into the **Configuration** text area.  
-   - The parser automatically finds the `motds=[ ... ]` block.  
-   - Or write new MOTDs manually and use the **Generate Sample** feature.
+4. **Preview**  
+   Click **Generate Preview**. All parsed MOTDs render instantly in the server list simulation on the right.
 
-5. **Preview**  
-   Click **Generate Preview**.  
-   The right-hand preview panel instantly updates, showing all parsed MOTDs exactly as they’ll appear in Minecraft.
-
-6. **Copy**  
-   When you’re happy with a design, click the **Copy** button below each preview.  
-   Paste the MiniMessage string directly into your server’s configuration file.
+5. **Copy**  
+   Click the **Copy** button beneath any preview to grab the raw MiniMessage string and paste it straight into your config.
 
 ---
 
 ## 🧱 Technical Details
 
-### 🪶 Tailwind CSS (CDN)
-All styling uses Tailwind’s **utility-first classes** directly in `index.html`.  
-Loaded from the **official Tailwind CDN**, keeping the project minimal and dependency-free.
+### MiniMessage Parser
+The core of the tool — a **stack-based parser** that:
+- Handles nested and inherited tags (`<blue><bold>text</bold></blue>`)
+- Manages style unwinding on closing tags
+- Generates HTML spans for accurate in-browser rendering
+- Counts only visible characters for the per-line limit
 
-### 🧩 Vanilla JavaScript
-All logic lives in `assets/scripts/main.js`, written in **plain ES6+ JavaScript**:
-- Fast performance  
-- No libraries or frameworks  
-- Easy to read, edit, and extend
+### Config Parser
+A **regex-based parser** that extracts `motds=[ ... ]` blocks from raw `.conf` files, supporting escaped quotes and multi-entry configs.
 
-### 🧠 Config Parser
-A lightweight **regex-based parser**:
-- Extracts only the `motds=[ ... ]` block  
-- Ignores comments (`# ...`) and unrelated keys  
-- Robust enough for full `minimotd.conf` pastes
-
-### 💡 MiniMessage Parser
-The project’s core: a custom **stack-based MiniMessage parser** that:
-- Handles nested tags like `<blue><bold>text</bold></blue>`  
-- Manages style inheritance and closing  
-- Generates HTML render trees for live previews  
-- Accurately counts visible characters for per-line limits
+### Clipboard API
+Uses the modern `navigator.clipboard` API with a `document.execCommand` fallback for non-HTTPS or older browser environments.
 
 ---
 
-## ❤️ Support This Project
+## ❤️ Support
 
-If you find **MiniMOTD Generator** helpful, please consider supporting its continued development and sharing it with other Minecraft server owners.
-Star the repo ⭐, report bugs 🪲, or contribute ideas 💡!
+If **MiniMOTD Generator** saves you time, drop a ⭐ on the repo, report any bugs 🪲, or suggest improvements 💡!
 
 ---
 
 ## 📜 License
 
-This project is open-source and released under the **MIT License**.  
-See the [LICENSE](./LICENSE) file for details.
+Released under the **MIT License**. See [LICENSE](./LICENSE) for details.
 
 ---
 
-© 2025 — **MiniMOTD Generator**  
-Crafted with ❤️ for Minecraft server admins.
+© 2025 — **MiniMOTD Generator** | Built by [APonder.dev](https://aponder.dev)
