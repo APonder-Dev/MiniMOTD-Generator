@@ -4,101 +4,185 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MiniMOTD Generator</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles/main.css">
 </head>
-<body class="bg-gray-900 text-gray-200 min-h-screen">
+<body>
 
-    <!-- Toast Notification -->
-    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+    <div id="toast-notification" class="mc-toast" role="status" aria-live="polite"></div>
 
-    <div class="max-w-7xl mx-auto px-4 py-10 md:px-8">
+    <div class="mc-container">
 
         <!-- Header -->
-        <header class="text-center mb-10">
-            <div class="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full mb-5 tracking-widest uppercase">
-                MiniMessage Syntax
-            </div>
-            <h1 class="text-5xl md:text-6xl font-bold mb-4 gradient-title">MiniMOTD Generator</h1>
-            <p class="text-base text-gray-400 max-w-lg mx-auto leading-relaxed">
-                Design and preview your Minecraft server's Message of the Day using MiniMessage syntax — live, in your browser.
-            </p>
+        <header class="mc-header">
+            <div class="mc-badge">MiniMessage Syntax</div>
+            <h1 class="mc-title">MiniMOTD<br><span class="mc-title-sub">Generator</span></h1>
+            <p class="mc-subtitle">Design your server MOTD with live Minecraft preview</p>
         </header>
 
         <!-- Main Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="main-grid">
 
-            <!-- Configuration Panel -->
-            <div class="card">
-                <div class="flex justify-between items-center mb-5">
-                    <h2 class="card-title">Configuration</h2>
-                    <button id="sample-btn" class="btn-secondary">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
-                        </svg>
-                        Generate Sample
-                    </button>
+            <!-- Left: Controls -->
+            <div class="controls-col">
+
+                <!-- Tag Builder -->
+                <div class="mc-panel">
+                    <h2 class="mc-panel-title">&#x2692; Tag Builder</h2>
+
+                    <div class="mc-section-label">Colors — click to insert at cursor</div>
+                    <div class="mc-color-grid" id="color-swatches"></div>
+
+                    <div class="hex-row">
+                        <input type="color" id="hex-picker" class="hex-picker" value="#ff5555" title="Pick a custom color">
+                        <input type="text" id="hex-text" class="mc-input hex-text-input" placeholder="#FF5555" maxlength="7" spellcheck="false">
+                        <button id="hex-insert-btn" class="mc-btn">Insert</button>
+                    </div>
+
+                    <div class="mc-divider"></div>
+
+                    <div class="mc-section-label">
+                        Formatting
+                        <span class="shortcut-hint">&#x2014; Ctrl+B / Ctrl+I / Ctrl+U in editor</span>
+                    </div>
+                    <div class="mc-format-row">
+                        <button class="mc-format-btn" data-tag="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+                        <button class="mc-format-btn fmt-italic" data-tag="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+                        <button class="mc-format-btn fmt-underline" data-tag="underlined" title="Underline (Ctrl+U)"><u>U</u></button>
+                        <button class="mc-format-btn fmt-strike" data-tag="strikethrough" title="Strikethrough"><s>S</s></button>
+                        <button class="mc-format-btn fmt-obf" data-tag="obfuscated" title="Obfuscated / Magic text">OBF</button>
+                        <button class="mc-format-btn fmt-rainbow" data-tag="rainbow" title="Rainbow gradient">&#127752; Rainbow</button>
+                        <button class="mc-format-btn fmt-reset" data-tag="reset" title="Reset all formatting">&#x2715; Reset</button>
+                    </div>
+
+                    <div class="mc-divider"></div>
+
+                    <div class="mc-section-label">Gradient — wrap selected text</div>
+                    <div class="gradient-controls">
+                        <div class="gradient-col">
+                            <label class="mc-field-label" for="grad-color-1">Start</label>
+                            <select id="grad-color-1" class="mc-select"></select>
+                        </div>
+                        <div class="gradient-arrow">&#8594;</div>
+                        <div class="gradient-col">
+                            <label class="mc-field-label" for="grad-color-2">End</label>
+                            <select id="grad-color-2" class="mc-select"></select>
+                        </div>
+                        <button id="grad-btn" class="mc-btn grad-apply-btn">Wrap</button>
+                    </div>
+                    <div id="gradient-preview-bar" class="gradient-preview-bar"></div>
+
+                    <div class="mc-divider"></div>
+
+                    <div class="mc-section-label">Layout</div>
+                    <div class="mc-format-row">
+                        <button id="center-btn" class="mc-format-btn fmt-center" title="Center the active line within 59 characters">&#8596; Center</button>
+                        <button class="mc-format-btn space-btn" data-spaces="1" title="Insert 1 space">+1 sp</button>
+                        <button class="mc-format-btn space-btn" data-spaces="3" title="Insert 3 spaces">+3 sp</button>
+                        <button class="mc-format-btn space-btn" data-spaces="5" title="Insert 5 spaces">+5 sp</button>
+                        <button class="mc-format-btn space-btn" data-spaces="10" title="Insert 10 spaces">+10 sp</button>
+                    </div>
                 </div>
 
-                <label for="config-input" class="field-label">MiniMOTD Config</label>
-                <textarea id="config-input" class="config-textarea" spellcheck="false" placeholder="Paste your MiniMOTD config here..."></textarea>
-
-                <div class="grid grid-cols-2 gap-4 mt-4">
-                    <div>
-                        <label for="online-players" class="field-label">Online Players</label>
-                        <input type="number" id="online-players" value="123" min="0" class="field-input">
+                <!-- MOTD Editor -->
+                <div class="mc-panel">
+                    <div class="mc-panel-header">
+                        <h2 class="mc-panel-title">&#x1F4DD; MOTD Editor</h2>
+                        <div class="editor-header-btns">
+                            <button id="import-toggle-btn" class="mc-btn mc-btn-sm" title="Paste a raw .conf file to import">&#8595; Import</button>
+                            <button id="random-btn" class="mc-btn mc-btn-sm" title="Generate a random MOTD">&#8635; Random</button>
+                        </div>
                     </div>
-                    <div>
-                        <label for="max-players" class="field-label">Max Players</label>
-                        <input type="number" id="max-players" value="1000" min="0" class="field-input">
+
+                    <!-- Import Config (hidden by default) -->
+                    <div id="import-section" class="mc-collapsible-content">
+                        <label class="mc-field-label">Paste your existing .conf to import it</label>
+                        <textarea id="import-config-textarea" class="mc-textarea import-textarea" placeholder="motds=[&#10;    {&#10;        line1=&quot;&lt;rainbow&gt;Hello World&lt;/rainbow&gt;&quot;&#10;        line2=&quot;&lt;gray&gt;Join us!&quot;&#10;    }&#10;]" spellcheck="false"></textarea>
+                        <button id="import-parse-btn" class="mc-btn" style="width:100%; margin-top:5px;">&#x21E5; Parse &amp; Load into Editor</button>
+                        <div class="mc-divider"></div>
+                    </div>
+
+                    <!-- Templates -->
+                    <div class="mc-section-label">Templates &#x2014; click to load</div>
+                    <div class="templates-grid" id="templates-grid"></div>
+
+                    <div class="mc-divider"></div>
+
+                    <!-- MOTD Slots (populated by JS) -->
+                    <div id="motd-slots-container"></div>
+
+                    <button id="add-slot-btn" class="mc-btn add-slot-btn">+ Add MOTD Slot</button>
+
+                    <div class="mc-divider"></div>
+
+                    <!-- Player Counts -->
+                    <div class="player-count-grid">
+                        <div>
+                            <label for="online-players" class="mc-field-label">Online Players</label>
+                            <input type="number" id="online-players" value="123" min="0" class="mc-input">
+                        </div>
+                        <div>
+                            <label for="max-players" class="mc-field-label">Max Players</label>
+                            <input type="number" id="max-players" value="1000" min="0" class="mc-input">
+                        </div>
+                    </div>
+
+                    <!-- Raw Config Toggle -->
+                    <div class="raw-config-toggle-row">
+                        <button id="config-toggle-btn" class="mc-btn mc-btn-sm raw-config-toggle-btn">&#x3C;/&#x3E; Show Raw Config</button>
+                    </div>
+                    <div id="raw-config-section" class="mc-collapsible-content">
+                        <div class="raw-config-header">
+                            <span class="mc-field-label" style="margin:0">Generated .conf (read-only)</span>
+                            <button id="copy-config-btn" class="mc-btn mc-btn-sm">Copy</button>
+                        </div>
+                        <textarea id="raw-config-display" class="mc-textarea raw-config-display" readonly></textarea>
                     </div>
                 </div>
-
-                <button id="generate-btn" class="btn-primary mt-5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
-                    </svg>
-                    Generate Preview
-                </button>
             </div>
 
-            <!-- Preview Panel -->
-            <div class="card">
-                <div class="flex justify-between items-center mb-5">
-                    <h2 class="card-title">Live Preview</h2>
-                    <span class="text-xs text-gray-500 bg-gray-800 border border-gray-700/60 px-2 py-0.5 rounded-md">Server List View</span>
+            <!-- Right: Preview -->
+            <div class="preview-col">
+                <div class="mc-panel preview-panel">
+                    <div class="mc-panel-header">
+                        <h2 class="mc-panel-title">&#128065; Live Preview</h2>
+                        <span class="mc-badge mc-badge-sm">Java Edition</span>
+                    </div>
+                    <div class="mc-server-list-frame">
+                        <div class="mc-server-list-title">&#8212; Select Server &#8212;</div>
+                        <div id="preview-container"></div>
+                        <div id="preview-empty" class="preview-empty">
+                            <span>Start typing in the editor to see your MOTD here</span>
+                        </div>
+                    </div>
                 </div>
-                <div id="preview-container" class="space-y-4"></div>
             </div>
         </div>
 
         <!-- Symbol & Emoji Library -->
-        <div class="card mt-6">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="card-title">Symbol & Emoji Library</h2>
-                <span class="text-xs text-gray-500">Click any item to copy</span>
+        <div class="mc-panel">
+            <div class="mc-panel-header">
+                <h2 class="mc-panel-title">&#128218; Symbol &amp; Emoji Library</h2>
+                <span class="mc-field-label" style="margin:0; align-self:center;">Click any item to copy</span>
             </div>
 
-            <div class="border-b border-gray-700/50 mb-4">
-                <nav class="flex" aria-label="Symbol library tabs">
-                    <button class="tab-btn active" data-tab="symbols">Symbols</button>
-                    <button class="tab-btn" data-tab="emojis">Emojis</button>
-                    <button class="tab-btn" data-tab="emoticons">Emoticons</button>
-                </nav>
+            <div class="mc-tabs">
+                <button class="mc-tab active" data-tab="symbols">Symbols</button>
+                <button class="mc-tab" data-tab="emojis">Emojis</button>
+                <button class="mc-tab" data-tab="emoticons">Emoticons</button>
             </div>
 
-            <div id="symbols-content" class="tab-content active symbol-grid"></div>
-            <div id="emojis-content" class="tab-content symbol-grid"></div>
-            <div id="emoticons-content" class="tab-content emoticon-grid"></div>
+            <div id="symbols-content" class="mc-tab-content active"></div>
+            <div id="emojis-content" class="mc-tab-content"></div>
+            <div id="emoticons-content" class="mc-tab-content emoticons-grid"></div>
         </div>
 
         <!-- Footer -->
-        <footer class="mt-8 pb-4 text-center text-xs text-gray-600 space-y-1">
-            <p>Created by <a href="https://aponder.dev" class="hover:text-blue-400 transition-colors duration-150 underline decoration-gray-700 hover:decoration-blue-400">APonder.dev</a></p>
-            <p>MiniMOTD Generator &mdash; Not affiliated with Mojang or the MiniMOTD plugin.</p>
+        <footer class="mc-footer">
+            <p>Created by <a href="https://aponder.dev" class="mc-link">APonder.dev</a></p>
+            <p>MiniMOTD Generator &mdash; Not affiliated with Mojang Studios or the MiniMOTD plugin.</p>
         </footer>
     </div>
 
