@@ -1,148 +1,129 @@
-# Ⓜ️ MiniMOTD Generator
+# MiniMOTD Generator
 
-A modern, responsive web application for generating and previewing **Minecraft MiniMessage MOTDs** — live, in your browser.
-
-Built for **server administrators** who want to design and test their MOTDs instantly before deploying them. No server restarts. No guesswork. Just paste, preview, and copy.
+A Minecraft-native web tool for designing and previewing server MOTDs using **MiniMessage syntax** — live, in your browser. Built for server admins who want instant visual feedback without touching the config file until they're ready.
 
 ---
 
-## ✨ Features
+## Features
 
-### 🖥️ Live Server List Preview
-See your MOTD render instantly in a **realistic Minecraft server list** simulation, complete with:
-- Ping bars and player count display
-- Accurate MiniMessage color and formatting rendering
-- Side-by-side layout so you can edit and preview at the same time
+### Direct MOTD Editor
+Type your MOTD line by line — no need to write raw `.conf` syntax. Each slot has a **Line 1** and **Line 2** input that feed the live preview as you type. Add multiple MOTD slots (for rotation) with the **+ Add MOTD Slot** button.
 
----
+### Tag Builder
+A full sidebar of one-click tag tools:
 
-### 🎨 MiniMessage Parsing
-The renderer supports the full MiniMessage syntax used by the MiniMOTD plugin:
+| Section | What it does |
+|---|---|
+| **Colors** | 16 Minecraft named-color swatches — click to insert or wrap selected text |
+| **Hex Color** | Native color picker + manual hex input for custom `<#RRGGBB>` tags |
+| **Formatting** | Bold, Italic, Underline, Strikethrough, Obfuscated, Rainbow, Reset |
+| **Gradient** | Pick start/end colors from dropdowns, preview the gradient bar, wrap selected text |
+| **Layout** | Center the active line within the 59-char limit; insert 1/3/5/10 spaces at cursor |
 
-| Tag | Example | Result |
-|-----|---------|--------|
-| Named Colors | `<blue>`, `<dark_red>`, `<gold>` | Colored text |
-| Formatting | `<bold>`, `<italic>`, `<underlined>`, `<strikethrough>` | Styled text |
-| Gradient | `<gradient:blue:red>text</gradient>` | Smooth color transition |
-| Rainbow | `<rainbow>text</rainbow>` | Full-spectrum cycling |
+### Keyboard Shortcuts
+Inside any line input:
+- `Ctrl+B` — Bold
+- `Ctrl+I` — Italic
+- `Ctrl+U` — Underline
 
----
+### Live Preview
+The server list preview updates **automatically as you type** — no Generate button. The preview is styled to match the Java Edition multiplayer screen, with a server icon, player count, and ping bars.
 
-### 🔢 59-Character Counter
-Each MOTD line includes a **live character counter** that:
-- Counts only visible characters (MiniMessage tags excluded)
-- Highlights the counter in red when the 59-character limit is exceeded
-- Prevents ugly text wrapping in the Minecraft client
+### Animated Effects
+- `<rainbow>` text animates with a scrolling color cycle
+- `<obfuscated>` text scrambles in real time, matching in-game magic text
 
----
+### Templates
+Eight pre-built MOTDs to load with one click:
 
-### ⚙️ Smart Config Parser
-Paste your entire `minimotd.conf` directly — the tool:
-- Automatically locates and parses the `motds=[ ... ]` block
-- Ignores comments and unrelated config keys
-- Extracts every valid MOTD entry for preview
+| Template | Style |
+|---|---|
+| Rainbow | Animated full-spectrum welcome banner |
+| Gold Gradient | Gold-to-yellow bold title |
+| PvP Arena | Red gradient, combat theme |
+| Creative | Aqua-to-blue gradient |
+| Survival | Green gradient, seasonal |
+| SkyBlock | Aqua-to-white gradient |
+| Minigames | Purple-to-blue, lists game modes |
+| Live Count | Uses `<online_players>` / `<max_players>` placeholders |
 
----
+### Import Existing Config
+Click **↓ Import** to paste a raw `.conf` file — the parser extracts every `motds=[...]` entry and populates the editor slots automatically.
 
-### 🎲 Random Sample Generator
-Click **"Generate Sample"** for a randomized MOTD using colors, gradients, rainbows, and formatting tags — great for inspiration or quick testing.
+### Export
+- **↔ Show Raw Config** reveals the generated `.conf` block with a Copy button
+- Each preview entry has **Copy** buttons for the raw MiniMessage strings on Line 1 and Line 2
 
----
+### 59-Character Counter
+Every rendered line shows a live `(n/59)` counter. Exceeding the limit turns it red — Minecraft wraps MOTD lines at 59 visible characters.
 
-### 📋 Symbol & Emoji Library
-A tabbed library of **Minecraft-compatible symbols, emojis, and emoticons**.  
-Click any entry to copy it to your clipboard instantly.
-
----
-
-### 📄 Raw Text & Copy
-Every preview includes:
-- The raw MiniMessage string for `line1` and `line2`
-- Dedicated **Copy** buttons with visual confirmation feedback
-- Ready-to-paste output for your config file
-
----
-
-### 🛂 Placeholder Simulation
-Detects and replaces `<online_players>` and `<max_players>` placeholders with values from the input fields, so you can see exactly how dynamic MOTDs will look in-game.
+### Symbol & Emoji Library
+A tabbed library of Minecraft-compatible symbols, emoji, and emoticons. Click any entry to copy it to the clipboard.
 
 ---
 
-### ⚡ Lightweight & Framework-Free
-Built with **vanilla HTML, Tailwind CSS (CDN), and JavaScript**:
-- Zero dependencies
-- No `npm install`
-- No build step
-- Works offline
-
----
-
-## 🗂️ Project Structure
+## MiniMessage Syntax Reference
 
 ```
-MiniMOTD Generator/
-├── index.html               # Main application entry point
+<red>text</red>              Named color (16 available)
+<#FF5500>text</#FF5500>      Custom hex color
+<bold>text</bold>            Bold
+<italic>text</italic>        Italic
+<underlined>text</underlined>
+<strikethrough>text</strikethrough>
+<obfuscated>text</obfuscated>  Magic / scrambled text
+<rainbow>text</rainbow>      Animated rainbow
+<gradient:blue:green>text</gradient>
+<reset>                      Clear all active formatting
+<online_players>             Replaced with current online count
+<max_players>                Replaced with max player count
+```
+
+---
+
+## Project Structure
+
+```
+MiniMOTD-Generator/
+├── index.html          # App shell and layout
 ├── assets/
 │   ├── styles/
-│   │   └── main.css         # Custom component styles
+│   │   └── main.css    # Minecraft-native design system
 │   └── scripts/
-│       └── main.js          # All application logic
+│       └── main.js     # Parser, renderer, tag builder, editor logic
+├── .github/
+│   └── workflows/
+│       └── static.yml  # GitHub Pages deployment
 ├── LICENSE
 └── README.md
 ```
 
 ---
 
-## ⚙️ How to Use
+## Running Locally
 
-1. **Get the files**  
-   Clone the repo or download the ZIP:
-   ```
-   git clone https://github.com/APonder-Dev/MiniMOTD-Generator.git
-   ```
+```bash
+git clone https://github.com/APonder-Dev/MiniMOTD-Generator.git
+cd MiniMOTD-Generator
+```
 
-2. **Open**  
-   Open `index.html` in any modern browser (Chrome, Firefox, Edge).  
-   No web server required — runs entirely in the browser.
-
-3. **Edit**  
-   Paste your `minimotd.conf` into the **Configuration** panel, or write MOTDs manually. The parser finds the `motds=[ ... ]` block automatically.
-
-4. **Preview**  
-   Click **Generate Preview**. All parsed MOTDs render instantly in the server list simulation on the right.
-
-5. **Copy**  
-   Click the **Copy** button beneath any preview to grab the raw MiniMessage string and paste it straight into your config.
+Open `index.html` in any modern browser. No build step, no dependencies, no web server required.
 
 ---
 
-## 🧱 Technical Details
+## Technical Notes
 
-### MiniMessage Parser
-The core of the tool — a **stack-based parser** that:
-- Handles nested and inherited tags (`<blue><bold>text</bold></blue>`)
-- Manages style unwinding on closing tags
-- Generates HTML spans for accurate in-browser rendering
-- Counts only visible characters for the per-line limit
-
-### Config Parser
-A **regex-based parser** that extracts `motds=[ ... ]` blocks from raw `.conf` files, supporting escaped quotes and multi-entry configs.
-
-### Clipboard API
-Uses the modern `navigator.clipboard` API with a `document.execCommand` fallback for non-HTTPS or older browser environments.
+- **MiniMessage parser** — stack-based; handles nested tags, style inheritance, and closing-tag unwinding. Counts only visible characters for the per-line limit.
+- **Config parser** — regex-based; extracts the `motds=[...]` block from raw `.conf` text, supporting escaped quotes and multi-entry configs.
+- **Pure vanilla stack** — HTML, CSS, and JavaScript only. No frameworks, no `npm install`.
+- **Clipboard** — uses `navigator.clipboard` with a `document.execCommand` fallback for non-HTTPS environments.
 
 ---
 
-## ❤️ Support
+## License
 
-If **MiniMOTD Generator** saves you time, drop a ⭐ on the repo, report any bugs 🪲, or suggest improvements 💡!
-
----
-
-## 📜 License
-
-Released under the **MIT License**. See [LICENSE](./LICENSE) for details.
+Released under the **MIT License** — see [LICENSE](./LICENSE) for details.
 
 ---
 
-© 2025 — **MiniMOTD Generator** | Built by [APonder.dev](https://aponder.dev)
+© 2025 [APonder.dev](https://aponder.dev)
